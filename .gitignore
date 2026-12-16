@@ -1,0 +1,15 @@
+# Hexo dependencies & local files
+node_modules/
+public/
+db.json
+*.log
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Hexo deploy cache
+.deploy*/
+_multiconfig.yml

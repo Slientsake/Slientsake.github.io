@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#070b1e"/>
+      <stop offset=".45" stop-color="#0c1538"/>
+      <stop offset=".78" stop-color="#141046"/>
+      <stop offset="1" stop-color="#1d0f3c"/>
+    </linearGradient>
+    <radialGradient id="gCyan" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#22d3ee" stop-opacity=".78"/>
+      <stop offset=".45" stop-color="#22d3ee" stop-opacity=".22"/>
+      <stop offset="1" stop-color="#22d3ee" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="gViolet" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#8b5cf6" stop-opacity=".82"/>
+      <stop offset=".45" stop-color="#8b5cf6" stop-opacity=".24"/>
+      <stop offset="1" stop-color="#8b5cf6" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="gBlue" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#3b82f6" stop-opacity=".72"/>
+      <stop offset=".5" stop-color="#3b82f6" stop-opacity=".2"/>
+      <stop offset="1" stop-color="#3b82f6" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="gPink" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#ec4899" stop-opacity=".7"/>
+      <stop offset=".5" stop-color="#ec4899" stop-opacity=".16"/>
+      <stop offset="1" stop-color="#ec4899" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="72" height="72" patternUnits="userSpaceOnUse">
+      <path d="M72 0H0V72" fill="none" stroke="#9db7ff" stroke-opacity=".11" stroke-width="1"/>
+    </pattern>
+    <radialGradient id="gridFade" cx=".5" cy=".46" r=".62">
+      <stop offset="0" stop-color="#fff" stop-opacity=".95"/>
+      <stop offset=".55" stop-color="#fff" stop-opacity=".32"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </radialGradient>
+    <mask id="gridMask">
+      <rect width="1920" height="1080" fill="url(#gridFade)"/>
+    </mask>
+    <radialGradient id="vignette" cx=".5" cy=".44" r=".78">
+      <stop offset="0" stop-color="#020412" stop-opacity="0"/>
+      <stop offset=".62" stop-color="#020412" stop-opacity=".08"/>
+      <stop offset="1" stop-color="#020412" stop-opacity=".74"/>
+    </radialGradient>
+    <linearGradient id="bottomFade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset=".4" stop-color="#04061a" stop-opacity="0"/>
+      <stop offset="1" stop-color="#04061a" stop-opacity=".8"/>
+    </linearGradient>
+    <linearGradient id="streak" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#e0f2fe" stop-opacity="0"/>
+      <stop offset=".5" stop-color="#e0f2fe" stop-opacity=".85"/>
+      <stop offset="1" stop-color="#e0f2fe" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1920" height="1080" fill="url(#bg)"/>
+
+  <!-- aurora glow blobs -->
+  <ellipse cx="430" cy="250" rx="780" ry="540" fill="url(#gCyan)" transform="rotate(-18 430 250)"/>
+  <ellipse cx="1500" cy="290" rx="740" ry="540" fill="url(#gViolet)" transform="rotate(14 1500 290)"/>
+  <ellipse cx="1180" cy="900" rx="840" ry="480" fill="url(#gBlue)"/>
+  <ellipse cx="1740" cy="840" rx="540" ry="400" fill="url(#gPink)" opacity=".72"/>
+  <ellipse cx="210" cy="920" rx="620" ry="400" fill="url(#gViolet)" opacity=".5"/>
+
+  <!-- tech grid -->
+  <rect width="1920" height="1080" fill="url(#grid)" mask="url(#gridMask)"/>
+
+  <!-- stars -->
+  <g fill="#dbeafe">
+    <circle cx="140" cy="120" r="1.6" opacity=".7"/>
+    <circle cx="310" cy="82" r="1" opacity=".5"/>
+    <circle cx="520" cy="150" r="2" opacity=".8"/>
+    <circle cx="700" cy="62" r="1.2" opacity=".45"/>
+    <circle cx="860" cy="190" r="1.5" opacity=".6"/>
+    <circle cx="1020" cy="92" r="1" opacity=".5"/>
+    <circle cx="1180" cy="210" r="2.2" opacity=".75"/>
+    <circle cx="1340" cy="122" r="1.2" opacity=".5"/>
+    <circle cx="1520" cy="70" r="1.6" opacity=".65"/>
+    <circle cx="1700" cy="150" r="1" opacity=".4"/>
+    <circle cx="1820" cy="240" r="2" opacity=".7"/>
+    <circle cx="240" cy="330" r="1.2" opacity=".4"/>
+    <circle cx="460" cy="290" r="1" opacity=".35"/>
+    <circle cx="640" cy="360" r="1.6" opacity=".55"/>
+    <circle cx="980" cy="332" r="1" opacity=".4"/>
+    <circle cx="1420" cy="340" r="1.4" opacity=".5"/>
+    <circle cx="1640" cy="300" r="1" opacity=".35"/>
+    <circle cx="180" cy="500" r="1.6" opacity=".5"/>
+    <circle cx="400" cy="470" r="1" opacity=".35"/>
+    <circle cx="1300" cy="470" r="1.6" opacity=".5"/>
+    <circle cx="1580" cy="520" r="1.2" opacity=".4"/>
+    <circle cx="1760" cy="480" r="1" opacity=".35"/>
+    <circle cx="92" cy="700" r="1.4" opacity=".4"/>
+    <circle cx="300" cy="642" r="1" opacity=".3"/>
+    <circle cx="1640" cy="680" r="1.6" opacity=".45"/>
+    <circle cx="1850" cy="640" r="1" opacity=".3"/>
+    <circle cx="1250" cy="620" r="1.2" opacity=".35"/>
+    <circle cx="722" cy="560" r="1" opacity=".3"/>
+    <circle cx="880" cy="470" r="1.2" opacity=".35"/>
+    <circle cx="1120" cy="590" r="1" opacity=".3"/>
+  </g>
+
+  <!-- shooting star -->
+  <rect x="1310" y="196" width="210" height="2.4" rx="1.2" fill="url(#streak)" transform="rotate(24 1415 197)" opacity=".8"/>
+
+  <!-- readability fades -->
+  <rect width="1920" height="1080" fill="url(#vignette)"/>
+  <rect y="540" width="1920" height="540" fill="url(#bottomFade)"/>
+</svg>

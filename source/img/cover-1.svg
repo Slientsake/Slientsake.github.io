@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#081226"/>
+      <stop offset=".5" stop-color="#0d2347"/>
+      <stop offset="1" stop-color="#1a1650"/>
+    </linearGradient>
+    <radialGradient id="moon" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".95"/>
+      <stop offset=".35" stop-color="#e0f2fe" stop-opacity=".65"/>
+      <stop offset="1" stop-color="#38bdf8" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="wIndigo" gradientUnits="userSpaceOnUse" x1="0" y1="230" x2="0" y2="560">
+      <stop offset="0" stop-color="#a5b4fc" stop-opacity=".62"/>
+      <stop offset=".5" stop-color="#6366f1" stop-opacity=".34"/>
+      <stop offset="1" stop-color="#312e81" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="wCyan" gradientUnits="userSpaceOnUse" x1="0" y1="310" x2="0" y2="600">
+      <stop offset="0" stop-color="#67e8f9" stop-opacity=".6"/>
+      <stop offset=".55" stop-color="#06b6d4" stop-opacity=".3"/>
+      <stop offset="1" stop-color="#0e7490" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="wTeal" gradientUnits="userSpaceOnUse" x1="0" y1="420" x2="0" y2="600">
+      <stop offset="0" stop-color="#5eead4" stop-opacity=".55"/>
+      <stop offset=".6" stop-color="#0d9488" stop-opacity=".24"/>
+      <stop offset="1" stop-color="#134e4a" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="front" gradientUnits="userSpaceOnUse" x1="0" y1="500" x2="0" y2="600">
+      <stop offset="0" stop-color="#0a1735" stop-opacity=".92"/>
+      <stop offset="1" stop-color="#030614" stop-opacity="1"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="800" height="600" fill="url(#bg)"/>
+
+  <circle cx="610" cy="150" r="130" fill="url(#moon)"/>
+  <circle cx="610" cy="150" r="46" fill="#e0f2fe" opacity=".92"/>
+
+  <g fill="#dbeafe">
+    <circle cx="90" cy="80" r="1.4" opacity=".6"/>
+    <circle cx="210" cy="130" r="1" opacity=".45"/>
+    <circle cx="330" cy="70" r="1.6" opacity=".6"/>
+    <circle cx="450" cy="150" r="1" opacity=".4"/>
+    <circle cx="700" cy="70" r="1.4" opacity=".55"/>
+    <circle cx="160" cy="210" r="1" opacity=".4"/>
+    <circle cx="390" cy="220" r="1.2" opacity=".4"/>
+    <circle cx="730" cy="250" r="1" opacity=".35"/>
+  </g>
+
+  <path d="M0 330 C 130 250 250 250 380 310 S 640 360 800 270 L800 600 L0 600 Z" fill="url(#wIndigo)"/>
+  <path d="M0 410 C 140 350 260 460 420 400 S 660 300 800 360 L800 600 L0 600 Z" fill="url(#wCyan)"/>
+  <path d="M0 480 C 160 430 300 540 470 470 S 700 400 800 440 L800 600 L0 600 Z" fill="url(#wTeal)"/>
+  <path d="M0 535 C 150 500 320 565 500 530 S 720 500 800 520 L800 600 L0 600 Z" fill="url(#front)"/>
+</svg>

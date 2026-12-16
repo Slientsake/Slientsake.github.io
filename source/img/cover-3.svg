@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#050f26"/>
+      <stop offset=".5" stop-color="#0c3350"/>
+      <stop offset="1" stop-color="#081c33"/>
+    </linearGradient>
+    <radialGradient id="moonGlow" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#e0f2fe" stop-opacity=".6"/>
+      <stop offset=".45" stop-color="#7dd3fc" stop-opacity=".22"/>
+      <stop offset="1" stop-color="#38bdf8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="haze" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#a5f3fc" stop-opacity=".26"/>
+      <stop offset="1" stop-color="#a5f3fc" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="m1" gradientUnits="userSpaceOnUse" x1="0" y1="240" x2="0" y2="600">
+      <stop offset="0" stop-color="#1a4d7d"/>
+      <stop offset=".6" stop-color="#0d2b49"/>
+      <stop offset="1" stop-color="#081c33"/>
+    </linearGradient>
+    <linearGradient id="m2" gradientUnits="userSpaceOnUse" x1="0" y1="330" x2="0" y2="600">
+      <stop offset="0" stop-color="#0f3a60"/>
+      <stop offset="1" stop-color="#06182c"/>
+    </linearGradient>
+    <linearGradient id="water" gradientUnits="userSpaceOnUse" x1="0" y1="510" x2="0" y2="600">
+      <stop offset="0" stop-color="#0d3556"/>
+      <stop offset="1" stop-color="#040f1d"/>
+    </linearGradient>
+    <linearGradient id="column" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#bae6fd" stop-opacity=".35"/>
+      <stop offset="1" stop-color="#bae6fd" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="800" height="600" fill="url(#bg)"/>
+
+  <circle cx="580" cy="150" r="160" fill="url(#moonGlow)"/>
+  <circle cx="580" cy="150" r="56" fill="#e6f4ff" opacity=".92"/>
+
+  <g fill="#dbeafe">
+    <circle cx="70" cy="70" r="1.4" opacity=".6"/>
+    <circle cx="170" cy="140" r="1" opacity=".4"/>
+    <circle cx="290" cy="60" r="1.6" opacity=".55"/>
+    <circle cx="400" cy="120" r="1" opacity=".4"/>
+    <circle cx="740" cy="70" r="1.4" opacity=".5"/>
+    <circle cx="110" cy="220" r="1" opacity=".35"/>
+    <circle cx="700" cy="240" r="1.2" opacity=".4"/>
+    <circle cx="330" cy="190" r="1" opacity=".35"/>
+  </g>
+
+  <ellipse cx="400" cy="370" rx="540" ry="120" fill="url(#haze)"/>
+
+  <path d="M0 400 L110 320 L190 360 L320 250 L430 350 L520 300 L620 370 L720 310 L800 360 L800 600 L0 600 Z" fill="url(#m1)"/>
+  <path d="M0 470 L90 400 L210 455 L360 330 L470 440 L570 380 L680 450 L800 390 L800 600 L0 600 Z" fill="url(#m2)"/>
+
+  <ellipse cx="430" cy="480" rx="480" ry="44" fill="url(#haze)" opacity=".8"/>
+
+  <path d="M0 520 C 120 508 250 532 400 520 S 660 505 800 518 L800 600 L0 600 Z" fill="url(#water)"/>
+  <rect x="558" y="518" width="44" height="82" fill="url(#column)" opacity=".5"/>
+  <ellipse cx="580" cy="538" rx="36" ry="5" fill="#dbeafe" opacity=".34"/>
+  <ellipse cx="580" cy="554" rx="54" ry="4.5" fill="#dbeafe" opacity=".2"/>
+  <ellipse cx="580" cy="570" rx="72" ry="4" fill="#dbeafe" opacity=".13"/>
+</svg>
