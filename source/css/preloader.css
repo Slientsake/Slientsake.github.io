@@ -1,0 +1,258 @@
+/* ==========================================================================
+   Aurora Preloader — 替换 Butterfly 默认加载动画
+   仅作用于 #loading-box，不改变主题原有显隐逻辑（.loaded 由主题脚本切换）
+   ========================================================================== */
+
+html #loading-box {
+  --sl-ink: #e2e8ff;
+  --sl-cyan: #22d3ee;
+  --sl-blue: #4f7df3;
+  --sl-violet: #8b5cf6;
+
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background:
+    radial-gradient(60% 52% at 16% 20%, rgba(34, 211, 238, .22), transparent 62%),
+    radial-gradient(56% 56% at 84% 26%, rgba(139, 92, 246, .28), transparent 64%),
+    radial-gradient(52% 48% at 72% 84%, rgba(79, 125, 243, .24), transparent 62%),
+    radial-gradient(40% 36% at 26% 82%, rgba(244, 114, 182, .10), transparent 62%),
+    linear-gradient(135deg, #070b1e 0%, #0c1538 45%, #141046 78%, #1d0f3c 100%);
+  opacity: 1;
+  visibility: visible;
+  transition: opacity .6s cubic-bezier(.4, 0, .2, 1), visibility 0s linear 0s;
+}
+
+/* 极细网格纹理，和首页头图呼应 */
+html #loading-box::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, .035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, .035) 1px, transparent 1px);
+  background-size: 64px 64px;
+  -webkit-mask-image: radial-gradient(ellipse at 50% 46%, #000 10%, transparent 72%);
+  mask-image: radial-gradient(ellipse at 50% 46%, #000 10%, transparent 72%);
+}
+
+/* 不再使用左右开帘的两块底板 */
+html #loading-box .loading-left-bg,
+html #loading-box .loading-right-bg {
+  display: none;
+}
+
+/* 舞台 */
+html #loading-box .spinner-box {
+  position: fixed;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  transition: transform .65s cubic-bezier(.4, 0, .2, 1);
+}
+
+/* 光晕 */
+html #loading-box .spinner-box::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 44%;
+  width: 380px;
+  height: 380px;
+  margin: -190px 0 0 -190px;
+  border-radius: 50%;
+  background: radial-gradient(circle,
+      rgba(79, 125, 243, .36) 0%,
+      rgba(139, 92, 246, .20) 38%,
+      rgba(34, 211, 238, .08) 58%,
+      transparent 72%);
+  filter: blur(8px);
+  animation: sl-halo 3s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+
+/* 外层虚线轨道 */
+html #loading-box .spinner-box::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 44%;
+  width: 168px;
+  height: 168px;
+  margin: -84px 0 0 -84px;
+  border-radius: 50%;
+  border: 1px dashed rgba(148, 163, 255, .20);
+  animation: sl-spin 30s linear infinite reverse;
+  pointer-events: none;
+}
+
+/* 旋转的极光弧环（复用原 configure-border-2） */
+html #loading-box .spinner-box .configure-border-2 {
+  position: absolute;
+  left: 50%;
+  top: 44%;
+  width: 132px;
+  height: 132px;
+  margin: -66px 0 0 -66px;
+  padding: 0;
+  border-radius: 50%;
+  background: conic-gradient(from 0deg,
+      rgba(34, 211, 238, 0) 0deg,
+      rgba(34, 211, 238, .95) 80deg,
+      #4f7df3 170deg,
+      rgba(139, 92, 246, .95) 265deg,
+      rgba(34, 211, 238, 0) 360deg);
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 2.5px), #000 calc(100% - 2px));
+  mask: radial-gradient(farthest-side, transparent calc(100% - 2.5px), #000 calc(100% - 2px));
+  filter: drop-shadow(0 0 6px rgba(34, 211, 238, .45));
+  transform: none;
+  animation: sl-spin 1.8s linear infinite;
+  z-index: 1;
+}
+
+html #loading-box .spinner-box .configure-border-2 .configure-core {
+  display: none;
+}
+
+/* 品牌 Logo 方块（复用原 configure-border-1） */
+html #loading-box .spinner-box .configure-border-1 {
+  position: absolute;
+  left: 50%;
+  top: 44%;
+  width: 76px;
+  height: 76px;
+  margin: -38px 0 0 -38px;
+  padding: 0;
+  border-radius: 22px;
+  background: linear-gradient(135deg, var(--sl-blue), var(--sl-cyan));
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, .18),
+    0 14px 40px rgba(79, 125, 243, .45),
+    0 0 64px rgba(34, 211, 238, .28);
+  animation: sl-breathe 2.6s ease-in-out infinite;
+  z-index: 2;
+}
+
+html #loading-box .spinner-box .configure-border-1 .configure-core {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 22px;
+  background:
+    radial-gradient(circle at 30% 20%, rgba(255, 255, 255, .38), rgba(255, 255, 255, 0) 58%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+html #loading-box .spinner-box .configure-border-1 .configure-core::before {
+  content: "S";
+  font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  font-size: 42px;
+  font-weight: 800;
+  line-height: 1;
+  color: #ffffff;
+  text-shadow: 0 2px 14px rgba(7, 11, 30, .35);
+}
+
+/* 文字区：站名 + 加载文案 + 流光进度条 */
+html #loading-box .spinner-box .loading-word {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(44% + 92px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  text-align: center;
+  color: rgba(203, 213, 255, .62);
+  font-size: 12px;
+  letter-spacing: .32em;
+  text-indent: .32em;
+  z-index: 3;
+}
+
+html #loading-box .spinner-box .loading-word::before {
+  content: "Slientsake";
+  display: block;
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-indent: .14em;
+  line-height: 1.2;
+  background: linear-gradient(90deg, #93c5fd 0%, #67e8f9 25%, #ddd6fe 50%, #67e8f9 75%, #93c5fd 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  animation: sl-shimmer 3s linear infinite;
+}
+
+html #loading-box .spinner-box .loading-word::after {
+  content: "";
+  display: block;
+  width: 156px;
+  height: 3px;
+  margin-top: 2px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, transparent 0%, var(--sl-cyan) 35%, #a78bfa 65%, transparent 100%);
+  background-size: 55% 100%;
+  background-repeat: no-repeat;
+  background-position: -60% 0;
+  animation: sl-bar 1.3s cubic-bezier(.45, .05, .55, .95) infinite;
+}
+
+/* 退场：整层淡出 + 舞台轻微放大上浮 */
+html #loading-box.loaded {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity .65s cubic-bezier(.4, 0, .2, 1), visibility 0s linear .7s;
+}
+
+html #loading-box.loaded .spinner-box {
+  display: block;
+  transform: scale(1.05) translateY(-6px);
+}
+
+@keyframes sl-spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes sl-halo {
+  from { opacity: .72; transform: scale(.94); }
+  to   { opacity: 1;   transform: scale(1.07); }
+}
+
+@keyframes sl-breathe {
+  0%, 100% { transform: scale(1); }
+  50%      { transform: scale(1.045); }
+}
+
+@keyframes sl-shimmer {
+  to { background-position: -200% center; }
+}
+
+@keyframes sl-bar {
+  from { background-position: -60% 0; }
+  to   { background-position: 160% 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html #loading-box .spinner-box::before,
+  html #loading-box .spinner-box::after,
+  html #loading-box .spinner-box .configure-border-1,
+  html #loading-box .spinner-box .configure-border-2,
+  html #loading-box .spinner-box .loading-word::before,
+  html #loading-box .spinner-box .loading-word::after {
+    animation: none;
+  }
+}
