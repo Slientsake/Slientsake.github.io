@@ -88,6 +88,19 @@ search:
   content: true
   format: striptags
 
+# Feed (hexo-generator-feed) — /atom.xml, also consumed by the GitHub profile README
+feed:
+  type: atom
+  path: atom.xml
+  limit: 30
+  hub:
+  content: true
+  content_limit: 200
+  content_limit_delim: ' '
+  order_by: -date
+  icon: /img/favicon.svg
+  autodiscovery: true
+
 # Date / time format
 date_format: YYYY-MM-DD
 time_format: HH:mm:ss
