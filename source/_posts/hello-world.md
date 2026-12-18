@@ -9,6 +9,7 @@ tags:
   - Butterfly
   - 博客
 description: 折腾了一下午，把 2021 年那个只有 Hello World 的 Hexo 默认脚手架，换成了现在的样子。记录一下这次改版做了什么、怎么做到的，以及以后怎么在这里写文章。
+hidden: true
 cover: /img/cover-1.svg
 top_img: /img/banner-page.svg
 ---

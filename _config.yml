@@ -101,6 +101,14 @@ feed:
   icon: /img/favicon.svg
   autodiscovery: true
 
+# Hidden posts (hexo-hide-posts)
+# Posts with `hidden: true` stay reachable by direct URL (with a noindex tag)
+# but are excluded from homepage, archives, categories, tags, search and feed.
+hide_posts:
+  enable: true
+  filter: hidden
+  noindex: true
+
 # Date / time format
 date_format: YYYY-MM-DD
 time_format: HH:mm:ss
