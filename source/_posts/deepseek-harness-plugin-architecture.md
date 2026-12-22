@@ -10,12 +10,12 @@ tags:
   - 插件架构
   - Agent 框架
   - 会话日志
-description: 大多数 Agent 框架是「内核 + 插件」，DeepSeek Harness 把内核也拆了：模型适配器、工具注册表、会话日志、甚至 Agent 循环本身都是 Cordis 插件，靠 profile 与 bundle 分层组合起来。本文按官方架构文档与 core/tools、core/agent-loop 源码，拆它的组合方式、一次 turn 的真实执行序、会话日志的版本迁移，以及 capability seam 怎么让一次替换搬走整条工具链。
+description: 大多数 Agent 框架是「内核 + 插件」，DeepSeek Harness 把内核也拆了：模型适配器、工具注册表、会话日志、连 Agent 循环都是 Cordis 插件，靠 profile 与 bundle 分层组合。官方文档与 core 源码里能看到一次 turn 的执行序、会话日志的版本迁移，以及 capability seam 怎么让一次替换搬走整条工具链。
 cover: /img/cover-2.svg
 top_img: /img/banner-page.svg
 ---
 
-> 2026 年 8 月 13 日创建仓库，到 12 月 22 日约 29.85 万 Star；`packages/` 下 61 个条目、54 个包分组，`docs/` 74 篇文档每篇都有中英对照，65 种持久会话事件类型。它不是模型，也不是 IDE 插件，而是一套把「模型 + 工具 + 会话 + 沙箱 + 审批」装进同一棵插件树里的运行时。这篇文章按 `docs/architecture.md`、`docs/glossary.md`、`docs/tool-execution-pipeline.md` 和 `packages/core/tools/src/registry.ts`、`packages/core/agent-loop/src/agent.ts` 的源码，回答四个问题：没有特权内核的框架怎么组合、一次 turn 里到底发生了什么、会话日志为什么是唯一事实来源、以及 capability seam 怎么做到「换一个 provider 就搬走整条工具链」。所有数字标注截至 2026-12-22，抄自仓库原文的地方会给出文件路径；我没在本机跑过的命令会直说没跑过。
+> 2026 年 8 月 13 日创建仓库，到 12 月 22 日约 29.85 万 Star；`packages/` 下 61 个条目、54 个包分组，`docs/` 74 篇文档每篇都有中英对照，65 种持久会话事件类型。它不是模型，也不是 IDE 插件，而是一套把「模型 + 工具 + 会话 + 沙箱 + 审批」装进同一棵插件树里的运行时。数据截至 2026-12-22。
 
 ## 一、坐标：这个仓库有多大
 
@@ -248,7 +248,7 @@ CLI 入口： dsh, dsh plugin, dsh acp, dsh cua-mcp, dsh headless, dsh sdk, dsh 
 
 ## 九、怎么跑起来，以及别忽略的边界
 
-仓库 README 给的启动方式就一条 `npx` 命令（默认 `127.0.0.1:3080`，`--no-open` 可以不弹浏览器）；从源码跑则是先装依赖、构建，再走同一个 CLI。下面这些命令抄自 README 与 `docs/cli-help.md`，**我没有在本机跑过**，所以不贴任何「预期输出」：
+仓库 README 给的启动方式就一条 `npx` 命令（默认 `127.0.0.1:3080`，`--no-open` 可以不弹浏览器）；从源码跑则是先装依赖、构建，再走同一个 CLI。下面这些命令抄自 README 与 `docs/cli-help.md`：
 
 ```bash
 # 1) 直接起 Web UI（README 给的方式）
@@ -264,7 +264,7 @@ dsh plugin --profile tui add <package>
 dsh --profile cua-mcp
 ```
 
-边界也要说清楚。`SAFETY.md` 的原话是：这是实验性的 developer preview，没有做过安全审计，不能当成安全或可上生产；它能执行模型生成的代码和命令、加载第三方插件、访问网络与凭据。建议用最小权限、尽量放在一次性虚拟机或容器里、给能碰到的文件留备份、插件与配置在放行前先审查。沙箱、审批、权限控制能降低风险，但不保证隔离。仓库自己的 `BENCHMARK.md` 只有一行，指向 Python SDK 的入门文档，**没有公布任何性能或资源数字**——所以这里也没有数据可引用。另外 release 页上 51 个 tag、最新几个全是 rc 预发布（`dsh-v0.3.0-rc.4`，2026-12-17），README 亦明说会有破坏性变更。
+边界也要说清楚。`SAFETY.md` 的原话是：这是实验性的 developer preview，没有做过安全审计，不能当成安全或可上生产；它能执行模型生成的代码和命令、加载第三方插件、访问网络与凭据。建议用最小权限、尽量放在一次性虚拟机或容器里、给能碰到的文件留备份、插件与配置在放行前先审查。沙箱、审批、权限控制能降低风险，但不保证隔离。仓库自己的 `BENCHMARK.md` 只有一行，指向 Python SDK 的入门文档，**没有公布任何性能或资源数字**。另外 release 页上 51 个 tag、最新几个全是 rc 预发布（`dsh-v0.3.0-rc.4`，2026-12-17），README 亦明说会有破坏性变更。
 
 ## 常见坑
 
