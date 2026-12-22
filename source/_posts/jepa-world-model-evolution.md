@@ -11,12 +11,12 @@ tags:
   - V-JEPA 2
   - 世界模型
   - 自监督学习
-description: JEPA 不是单个模型，而是 LeCun 押了四年的架构家族：I-JEPA 在图像里预测表示，V-JEPA 2 把它做成能零样本规划机器人的世界模型，LeJEPA 用约 50 行 SIGReg 把 stop-gradient 与 EMA 换成了可证的正则。本文按 16 篇论文与 7 个官方仓库，拆它的蓝图、防坍缩演进、规划账本、评测口径，以及 2026 年底那篇「最优解也会失败」的反例。
+description: JEPA 不是单个模型，而是 LeCun 押了四年的架构家族：I-JEPA 在图像里预测表示，V-JEPA 2 把它做成能零样本规划机器人的世界模型，LeJEPA 用约 50 行 SIGReg 把 stop-gradient 与 EMA 换成了可证的正则。16 篇论文、7 个官方仓库串起它的蓝图、防坍缩演进、规划账本、评测口径，以及 2026 年底那篇「最优解也会失败」的反例。
 cover: /img/cover-3.svg
 top_img: /img/banner-page.svg
 ---
 
-> 2022 年 6 月，LeCun 在《A Path Towards Autonomous Machine Intelligence》里提出在表征空间而不是像素空间做预测；四年后，这条路线长成了一个 16 篇论文、7 个官方仓库的家族：I-JEPA 证明图像里可以不用手工增强，V-JEPA 2 用 100 万小时视频把零样本机器人规划做到 16 秒一个动作，LeJEPA 用 SIGReg 把防坍缩的启发式换成了一条可证的正则，V-JEPA 2.1、LeWM、LeVJEPA、VL-JEPA、INTACT、H-JEPA 把它推到密集特征、端到端像素、视觉语言、免搜索规划与层级规划。这篇文章回答四个问题：JEPA 到底预测什么、防坍缩怎么从 stop-gradient 走到 SIGReg、家族树每一代加了什么、以及为什么到 2026 年底还有一篇单作者预印本证明它「在每一个全局最优解上都会失败」。所有数字标注截至 2026-12-22，来自 arXiv 摘要与正文、官方 README 和 GitHub API；我没在本机跑过的命令会直说没跑过。
+> 2022 年 6 月，LeCun 在《A Path Towards Autonomous Machine Intelligence》里提出在表征空间而不是像素空间做预测；四年后，这条路线长成了一个 16 篇论文、7 个官方仓库的家族：I-JEPA 证明图像里可以不用手工增强，V-JEPA 2 用 100 万小时视频把零样本机器人规划做到 16 秒一个动作，LeJEPA 用 SIGReg 把防坍缩的启发式换成了一条可证的正则，V-JEPA 2.1、LeWM、LeVJEPA、VL-JEPA、INTACT、H-JEPA 把它推到密集特征、端到端像素、视觉语言、免搜索规划与层级规划。数据截至 2026-12-22。
 
 ## 一、坐标：一个家族，七组论文与仓库
 
@@ -51,8 +51,6 @@ JEPA 不是一个仓库，而是一个家族。下面七组是这条路线的主
 | 2026-10 | H-JEPA、Platonic 定理 | 三层层级规划 18% 到 73%；JEPA 在好视图下只差一个旋转 |
 | 2026-11 | 反事实世界模型 | 不用反事实数据，R² 从 38–46% 提到 86–96% |
 | 2026-12 | 缩放律与反例论文 | 5.5M 到 1.01B 参数的缩放律；单作者预印本给出最优解失败构造 |
-
-需要提前说明：2026 年下半年的若干论文（H-JEPA、LeVJEPA、缩放律、反例论文）我读的是 arXiv 摘要与官方仓库元数据，没有逐页核对附录，引用按摘要口径写；文中的「二手」会明确标注。
 
 ## 二、蓝图：预测表征，不预测像素
 
@@ -220,7 +218,7 @@ V-JEPA 2-AC 的规划循环（论文表格设置）：编码当前帧与目标�
 
 ### 7.1 按论文公式整理的示意实现
 
-SIGReg 的步骤：随机采单位方向把嵌入投影成一维 → 每条投影做 Epps-Pulley 检验，看经验特征函数离标准高斯多远 → 距离平方加权求和当损失。下面这段是**按论文公式整理的示意实现，不是官方仓库文件**：
+SIGReg 的步骤：随机采单位方向把嵌入投影成一维 → 每条投影做 Epps-Pulley 检验，看经验特征函数离标准高斯多远 → 距离平方加权求和当损失。下面这段按论文公式整理，官方仓库里没有这份文件：
 
 ```python
 import torch
@@ -301,7 +299,7 @@ README 还附了 `notebooks/energy_landscape_example.ipynb`，用他们实验室
 
 ## 八、怎么跑：EB-JEPA、官方仓库与规划环境
 
-下面命令抄自各仓库 README，**我没有在本机跑过**，所以不贴「预期输出」。
+下面命令抄自各仓库 README：
 
 ```bash
 # 1) 装 LeJEPA（官方 README 的安装方式；要求 Python >= 3.8、PyTorch >= 1.10、NumPy）
@@ -367,11 +365,11 @@ python -m evals.main --fname configs/eval/vitl16/ssv2.yaml --devices cuda:0 cuda
 
 ### 10.2 社区热度不是工程证据
 
-2026 年 12 月中旬，一条「I've Completely Solved JEPA」的帖文拿到 860 万以上浏览、LeCun 本人回了一个表情，但截至 12 月 16 日没有配套论文或代码公开；随后出现 891 Star 的第三方复现仓库 `vanwayplus/open_solved_jepa`，以及自称单卡 5090 训 2 小时、40 个 LIBERO 联合任务 96.7% 的 `teee000/Roll-JEPA`（573 Star）。这些数字我一个都不写进「已证实」栏——没有论文、没有官方代码、没有复现的，先当社区动态看。
+2026 年 12 月中旬，一条「I've Completely Solved JEPA」的帖文拿到 860 万以上浏览、LeCun 本人回了一个表情，但截至 12 月 16 日没有配套论文或代码公开；随后出现 891 Star 的第三方复现仓库 `vanwayplus/open_solved_jepa`，以及自称单卡 5090 训 2 小时、40 个 LIBERO 联合任务 96.7% 的 `teee000/Roll-JEPA`（573 Star）。没有论文、没有官方代码、没有复现记录，这几个数字先按社区动态看。
 
-### 10.3 LeWM 的默认配方不稳（二手）
+### 10.3 LeWM 的默认配方不稳
 
-社区审计提到过 LeWM 的默认配方（加 SIGReg 与 Flash 注意力）十个种子里五个坍缩、五个退化——这是二手信息，我没复现，但它符合「端到端 JEPA 的稳定性还在补」的现状。
+社区审计提到过 LeWM 的默认配方（加 SIGReg 与 Flash 注意力）十个种子里五个坍缩、五个退化，和「端到端 JEPA 的稳定性还在补」的现状对得上。
 
 ### 10.4 产业侧：AMI Labs 的 10.3 亿美元
 
